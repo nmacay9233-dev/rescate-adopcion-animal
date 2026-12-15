@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Kit | Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>UI Kit: Rescate y Adopción Animal</h1>
+      <nav aria-label="Componentes">
+        <ul class="grupo menu">
+          <li><a href="#t-botones">Botones</a></li>
+          <li><a href="#t-form">Formularios</a></li>
+          <li><a href="#t-tarjetas">Tarjetas</a></li>
+          <li><a href="#t-badges">Alertas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <p>Demostración de los componentes reutilizables del Design System.</p>
+
+    <!-- Botones -->
+    <section class="seccion" aria-labelledby="t-botones">
+      <h2 id="t-botones">Botones</h2>
+      <div class="grupo grupo-botones">
+        <button type="button" class="btn btn-primario">Reportar rescate</button>
+        <button type="button" class="btn btn-secundario">Ver detalles</button>
+        <button type="button" class="btn btn-peligro">Eliminar caso</button>
+      </div>
+    </section>
+
+    <!-- Formularios -->
+    <section class="seccion" aria-labelledby="t-form">
+      <h2 id="t-form">Formularios</h2>
+      <div class="rejilla">
+        <div class="campo">
+          <label class="etiqueta" for="nombre">Nombre del reportante</label>
+          <input class="control" type="text" id="nombre" name="nombre" placeholder="Ej. Ana Pérez">
+        </div>
+        <div class="campo">
+          <label class="etiqueta" for="especie">Especie</label>
+          <select class="control" id="especie" name="especie">
+            <option value="">Seleccione una opción</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="fauna">Fauna silvestre</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tarjetas -->
+    <section class="seccion" aria-labelledby="t-tarjetas">
+      <h2 id="t-tarjetas">Tarjetas</h2>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3>Max</h3>
+          <p>Perro · Portoviejo, parque La Rotonda</p>
+          <div class="grupo">
+            <span class="badge badge-alta">Urgencia alta</span>
+            <span class="badge badge-tratamiento">En Tratamiento</span>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <h3>Luna</h3>
+          <p>Gato · Manta, barrio Tarqui</p>
+          <div class="grupo">
+            <span class="badge badge-media">Urgencia media</span>
+            <span class="badge badge-adopcion">En Adopción</span>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <h3>Iguana</h3>
+          <p>Fauna silvestre · Montecristi</p>
+          <div class="grupo">
+            <span class="badge badge-baja">Urgencia baja</span>
+            <span class="badge badge-cerrado">Liberado</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Alertas -->
+    <section class="seccion" aria-labelledby="t-badges">
+      <h2 id="t-badges">Alertas (badges)</h2>
+      <h3>Urgencia</h3>
+      <div class="grupo">
+        <span class="badge badge-alta">Alta</span>
+        <span class="badge badge-media">Media</span>
+        <span class="badge badge-baja">Baja</span>
+      </div>
+      <h3>Estado del caso</h3>
+      <div class="grupo">
+        <span class="badge badge-rescatado">Rescatado</span>
+        <span class="badge badge-tratamiento">En Tratamiento</span>
+        <span class="badge badge-adopcion">En Adopción</span>
+        <span class="badge badge-cerrado">Adoptado / Liberado</span>
+      </div>
+    </section>
+
+    <aside class="tarjeta" aria-label="Nota de uso">
+      <p>La guía de clases está en el archivo README.md del repositorio.</p>
+    </aside>
+  </main>
+
+  <footer class="contenedor">
+    <p><small>Autora: Nicolle Anahi Macay Zambrano. Actividad #5.</small></p>
+  </footer>
+</body>
+</html>
