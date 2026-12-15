@@ -1,0 +1,167 @@
+/* =========================================================
+   UI Kit - Sistema de Control de Rescate y Adopción Animal
+   Autora: Nicolle Anahi Macay Zambrano
+   CSS3 puro, sin frameworks
+   ========================================================= */
+
+/* 1. Variables del Design System */
+:root {
+  /* Paleta corporativa */
+  --color-primario: #0b6e4f;
+  --color-primario-oscuro: #08503a;
+  --color-secundario: #34495e;
+  --color-secundario-oscuro: #22313f;
+  --color-exito: #1e7b34;
+  --color-error: #b3261e;
+  --color-error-oscuro: #8c1d17;
+  --color-advertencia: #f2b705;
+  /* Neutros */
+  --color-fondo: #f4f7f5;
+  --color-superficie: #ffffff;
+  --color-texto: #1f2a27;
+  --color-borde: #6f7d78;
+  --color-foco: #1a5fd0;
+  /* Tipografía y medidas */
+  --fuente-base: "Segoe UI", Arial, sans-serif;
+  --espacio-s: 0.5rem;
+  --espacio-m: 1rem;
+  --espacio-l: 2rem;
+  --radio: 0.5rem;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* 2. Reglas generales */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+img { max-width: 100%; height: auto; }
+
+.contenedor {
+  width: 92%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--espacio-m) 0;
+}
+
+.seccion { margin-bottom: var(--espacio-l); }
+
+.seccion > h2 {
+  color: var(--color-primario);
+  border-bottom: 3px solid var(--color-primario);
+  padding-bottom: var(--espacio-s);
+}
+
+.grupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-m);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--espacio-m);
+}
+
+/* Cabecera y menú */
+.cabecera { color: #fff; background-color: var(--color-primario); }
+.cabecera h1 { margin: 0 0 var(--espacio-s); }
+.menu { margin: 0; padding: 0; list-style: none; }
+.menu a { color: #fff; font-weight: 600; }
+.menu a:hover { text-decoration-thickness: 3px; }
+.menu a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* 3. Botones: clase base + variantes */
+.btn {
+  padding: 0.7rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: var(--radio);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.btn-primario { background-color: var(--color-primario); }
+.btn-primario:hover, .btn-primario:focus { background-color: var(--color-primario-oscuro); }
+
+.btn-secundario { background-color: var(--color-secundario); }
+.btn-secundario:hover, .btn-secundario:focus { background-color: var(--color-secundario-oscuro); }
+
+.btn-peligro { background-color: var(--color-error); }
+.btn-peligro:hover, .btn-peligro:focus { background-color: var(--color-error-oscuro); }
+
+/* 4. Formularios */
+.campo { margin-bottom: var(--espacio-m); }
+
+.etiqueta {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.control {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.control:focus {
+  outline: 2px solid transparent;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 4px rgba(11, 110, 79, 0.35);
+}
+
+/* 5. Tarjetas */
+.tarjeta {
+  padding: var(--espacio-m);
+  background-color: var(--color-superficie);
+  border-top: 6px solid var(--color-primario);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: box-shadow 0.2s;
+}
+.tarjeta:hover { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
+.tarjeta h3 { margin-top: 0; }
+
+/* 6. Alertas (badges): clase base + variantes */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 2rem;
+}
+/* Urgencia */
+.badge-alta { background-color: var(--color-error); }
+.badge-media { background-color: var(--color-advertencia); color: var(--color-texto); }
+.badge-baja { background-color: var(--color-exito); }
+/* Estado del caso */
+.badge-rescatado { background-color: var(--color-secundario); }
+.badge-tratamiento { background-color: var(--color-advertencia); color: var(--color-texto); }
+.badge-adopcion { background-color: var(--color-primario); }
+.badge-cerrado { background-color: var(--color-exito); }
+
+/* 7. Adaptación a pantallas pequeñas */
+@media (max-width: 767px) {
+  .grupo-botones { flex-direction: column; align-items: stretch; }
+}
