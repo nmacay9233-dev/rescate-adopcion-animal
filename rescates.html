@@ -2,102 +2,111 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <!-- Obligatorio para el diseño adaptable -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Listado de casos de rescate y su estado actual">
   <title>Rescates | Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="ui-kit/style.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
-  <header>
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <nav aria-label="Navegación principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="reportar.html">Reportar rescate</a></li>
-        <li><a href="rescates.html">Ver rescates</a></li>
-      </ul>
-    </nav>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reportar.html">Reportar rescate</a></li>
+          <li><a href="rescates.html" aria-current="page">Ver rescates</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="contenedor">
     <h2>Casos de rescate registrados</h2>
 
-    <section aria-labelledby="titulo-tabla">
+    <section class="seccion" aria-labelledby="titulo-tabla">
       <h3 id="titulo-tabla">Historial y estado actual</h3>
-      <table>
-        <caption>Listado de rescates con su responsable y estado</caption>
-        <thead>
+      <article class="tarjeta">
+        <table class="tabla">
+          <caption>Listado de rescates con su responsable y estado</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Fecha de ingreso</th>
+              <th scope="col">Especie</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Ubicación</th>
+              <th scope="col">Responsable</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
           <tr>
-            <th scope="col">ID</th>
-            <th scope="col">Fecha de ingreso</th>
-            <th scope="col">Especie</th>
-            <th scope="col">Nombre</th>
-            <th scope="col">Ubicación</th>
-            <th scope="col">Responsable</th>
-            <th scope="col">Estado</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">001</th>
-            <td><time datetime="2026-10-20">20/10/2026</time></td>
-            <td>Perro</td>
-            <td>Max</td>
-            <td>Portoviejo, parque La Rotonda</td>
-            <td>Dra. Ana Cedeño (Veterinaria)</td>
-            <td>En Tratamiento</td>
-          </tr>
-          <tr>
-            <th scope="row">002</th>
-            <td><time datetime="2026-10-25">25/10/2026</time></td>
-            <td>Gato</td>
-            <td>Luna</td>
-            <td>Manta, barrio Tarqui</td>
-            <td>Luis Vera (Voluntario)</td>
-            <td>En Adopción</td>
+            <th scope="row" data-label="ID">001</th>
+            <td data-label="Fecha de ingreso"><time datetime="2026-10-20">20/10/2026</time></td>
+            <td data-label="Especie">Perro</td>
+            <td data-label="Nombre">Max</td>
+            <td data-label="Ubicación">Portoviejo, parque La Rotonda</td>
+            <td data-label="Responsable">Dra. Ana Cedeño (Veterinaria)</td>
+            <td data-label="Estado"><span class="badge badge-tratamiento">En Tratamiento</span></td>
           </tr>
           <tr>
-            <th scope="row">003</th>
-            <td><time datetime="2026-11-02">02/11/2026</time></td>
-            <td>Fauna silvestre</td>
-            <td>Sin nombre (iguana)</td>
-            <td>Montecristi, vía a Manta</td>
-            <td>Dr. Pedro Mero (Veterinario)</td>
-            <td>Liberado</td>
+            <th scope="row" data-label="ID">002</th>
+            <td data-label="Fecha de ingreso"><time datetime="2026-10-25">25/10/2026</time></td>
+            <td data-label="Especie">Gato</td>
+            <td data-label="Nombre">Luna</td>
+            <td data-label="Ubicación">Manta, barrio Tarqui</td>
+            <td data-label="Responsable">Luis Vera (Voluntario)</td>
+            <td data-label="Estado"><span class="badge badge-adopcion">En Adopción</span></td>
           </tr>
           <tr>
-            <th scope="row">004</th>
-            <td><time datetime="2026-11-05">05/11/2026</time></td>
-            <td>Perro</td>
-            <td>Rocky</td>
-            <td>Portoviejo, calle Olmedo</td>
-            <td>María Zambrano (Voluntaria)</td>
-            <td>Rescatado</td>
+            <th scope="row" data-label="ID">003</th>
+            <td data-label="Fecha de ingreso"><time datetime="2026-11-02">02/11/2026</time></td>
+            <td data-label="Especie">Fauna silvestre</td>
+            <td data-label="Nombre">Sin nombre (iguana)</td>
+            <td data-label="Ubicación">Montecristi, vía a Manta</td>
+            <td data-label="Responsable">Dr. Pedro Mero (Veterinario)</td>
+            <td data-label="Estado"><span class="badge badge-cerrado">Liberado</span></td>
           </tr>
-        </tbody>
-      </table>
+          <tr>
+            <th scope="row" data-label="ID">004</th>
+            <td data-label="Fecha de ingreso"><time datetime="2026-11-05">05/11/2026</time></td>
+            <td data-label="Especie">Perro</td>
+            <td data-label="Nombre">Rocky</td>
+            <td data-label="Ubicación">Portoviejo, calle Olmedo</td>
+            <td data-label="Responsable">María Zambrano (Voluntaria)</td>
+            <td data-label="Estado"><span class="badge badge-rescatado">Rescatado</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </article>
     </section>
 
-    <section aria-labelledby="titulo-estados">
+    <section class="seccion" aria-labelledby="titulo-estados">
       <h3 id="titulo-estados">Significado de los estados</h3>
-      <dl>
-        <dt>Rescatado</dt>
-        <dd>El animal ingresó al refugio y espera atención.</dd>
-        <dt>En Tratamiento</dt>
-        <dd>Recibe atención médica y observaciones.</dd>
-        <dt>En Adopción</dt>
-        <dd>Está sano y disponible para un adoptante.</dd>
-        <dt>Adoptado / Liberado</dt>
-        <dd>El caso se cerró con una adopción formal o con la liberación del animal.</dd>
-      </dl>
+      <article class="tarjeta">
+        <dl>
+          <dt><span class="badge badge-rescatado">Rescatado</span></dt>
+          <dd>El animal ingresó al refugio y espera atención.</dd>
+          <dt><span class="badge badge-tratamiento">En Tratamiento</span></dt>
+          <dd>Recibe atención médica y observaciones.</dd>
+          <dt><span class="badge badge-adopcion">En Adopción</span></dt>
+          <dd>Está sano y disponible para un adoptante.</dd>
+          <dt><span class="badge badge-cerrado">Adoptado / Liberado</span></dt>
+          <dd>El caso se cerró con una adopción formal o con la liberación del animal.</dd>
+        </dl>
+      </article>
     </section>
 
-    <aside>
+    <aside class="tarjeta destacado">
       <p>¿Encontraste otro animal? <a href="reportar.html">Reporta un nuevo rescate</a>.</p>
     </aside>
   </main>
 
-  <footer>
-    <p>Universidad Técnica de Manabí - UTM Online. Desarrollo de Sistemas Informáticos. Actividad #3.</p>
+  <footer class="contenedor">
+    <p>Universidad Técnica de Manabí - UTM Online. Desarrollo de Sistemas Informáticos. Actividad #6.</p>
     <p><small>Autora: Nicolle Anahi Macay Zambrano</small></p>
   </footer>
 </body>

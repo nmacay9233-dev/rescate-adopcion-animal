@@ -2,104 +2,128 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <!-- Obligatorio para el diseño adaptable -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Formulario para reportar un animal rescatado">
   <title>Reportar rescate | Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="ui-kit/style.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
-  <header>
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <nav aria-label="Navegación principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="reportar.html">Reportar rescate</a></li>
-        <li><a href="rescates.html">Ver rescates</a></li>
-      </ul>
-    </nav>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reportar.html" aria-current="page">Reportar rescate</a></li>
+          <li><a href="rescates.html">Ver rescates</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <h2>Reportar un animal rescatado</h2>
-    <p>Los campos marcados con asterisco (*) son obligatorios.</p>
+  <main class="contenedor">
+    <section class="seccion" aria-labelledby="titulo-reporte">
+      <h2 id="titulo-reporte">Reportar un animal rescatado</h2>
+      <p>Los campos marcados con asterisco (*) son obligatorios.</p>
 
-    <form action="rescates.html" method="get">
+      <article class="tarjeta">
+        <form class="formulario" action="rescates.html" method="get">
 
-      <fieldset>
-        <legend>Datos del reportante</legend>
-        <p>
-          <label for="nombre">Nombre completo *</label><br>
-          <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="80" autocomplete="name">
-        </p>
-        <p>
-          <label for="correo">Correo electrónico *</label><br>
-          <input type="email" id="correo" name="correo" required autocomplete="email">
-        </p>
-        <p>
-          <label for="telefono">Teléfono *</label><br>
-          <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{10}" title="Ingrese 10 dígitos, solo números" autocomplete="tel">
-        </p>
-      </fieldset>
+          <fieldset>
+            <legend>Datos del reportante</legend>
+            <div class="rejilla">
+            <div class="campo">
+              <label class="etiqueta" for="nombre">Nombre completo *</label>
+              <input class="control" type="text" id="nombre" name="nombre" required minlength="3" maxlength="80" autocomplete="name">
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="correo">Correo electrónico *</label>
+              <input class="control" type="email" id="correo" name="correo" required autocomplete="email">
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="telefono">Teléfono *</label>
+              <input class="control" type="tel" id="telefono" name="telefono" required pattern="[0-9]{10}" title="Ingrese 10 dígitos, solo números" autocomplete="tel">
+            </div>
+            </div>
+          </fieldset>
 
-      <fieldset>
-        <legend>Datos del animal</legend>
-        <p>
-          <label for="especie">Especie *</label><br>
-          <select id="especie" name="especie" required>
-            <option value="">Seleccione una opción</option>
-            <option value="perro">Perro</option>
-            <option value="gato">Gato</option>
-            <option value="fauna">Fauna silvestre</option>
-          </select>
-        </p>
-        <p>
-          <label for="nombre-animal">Nombre del animal (si lo conoce)</label><br>
-          <input type="text" id="nombre-animal" name="nombre_animal" maxlength="40">
-        </p>
-        <p>
-          <label for="edad">Edad estimada (años) *</label><br>
-          <input type="number" id="edad" name="edad" required min="0" max="30">
-        </p>
-        <p>
-          <label for="descripcion">Descripción del estado del animal *</label><br>
-          <textarea id="descripcion" name="descripcion" rows="4" cols="40" required minlength="10" maxlength="300"></textarea>
-        </p>
-      </fieldset>
+          <fieldset>
+            <legend>Datos del animal</legend>
+            <div class="rejilla">
+            <div class="campo">
+              <label class="etiqueta" for="especie">Especie *</label>
+              <select class="control" id="especie" name="especie" required>
+                <option value="">Seleccione una opción</option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+                <option value="fauna">Fauna silvestre</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="nombre-animal">Nombre del animal (si lo conoce)</label>
+              <input class="control" type="text" id="nombre-animal" name="nombre_animal" maxlength="40">
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="edad">Edad estimada (años) *</label>
+              <input class="control" type="number" id="edad" name="edad" required min="0" max="30">
+            </div>
+            <div class="campo campo-completo">
+              <label class="etiqueta" for="descripcion">Descripción del estado del animal *</label>
+              <textarea class="control" id="descripcion" name="descripcion" rows="4" required minlength="10" maxlength="300"></textarea>
+            </div>
+            </div>
+          </fieldset>
 
-      <fieldset>
-        <legend>Ubicación y fecha del hallazgo</legend>
-        <p>
-          <label for="ubicacion">Dirección o lugar del hallazgo *</label><br>
-          <input type="text" id="ubicacion" name="ubicacion" required minlength="5" maxlength="120">
-        </p>
-        <p>
-          <label for="fecha">Fecha del hallazgo *</label><br>
-          <input type="date" id="fecha" name="fecha" required>
-        </p>
-      </fieldset>
+          <fieldset>
+            <legend>Ubicación y fecha del hallazgo</legend>
+            <div class="rejilla">
+            <div class="campo">
+              <label class="etiqueta" for="ubicacion">Dirección o lugar del hallazgo *</label>
+              <input class="control" type="text" id="ubicacion" name="ubicacion" required minlength="5" maxlength="120">
+            </div>
+            <div class="campo">
+              <label class="etiqueta" for="fecha">Fecha del hallazgo *</label>
+              <input class="control" type="date" id="fecha" name="fecha" required>
+            </div>
+            </div>
+          </fieldset>
 
-      <fieldset>
-        <legend>Prioridad</legend>
-        <p>
-          <input type="radio" id="urgente" name="prioridad" value="urgente" required>
-          <label for="urgente">Urgente</label>
-          <input type="radio" id="normal" name="prioridad" value="normal">
-          <label for="normal">Normal</label>
-        </p>
-        <p>
-          <input type="checkbox" id="acepto" name="acepto" required>
-          <label for="acepto">Confirmo que los datos son verdaderos *</label>
-        </p>
-      </fieldset>
+          <fieldset>
+            <legend>Prioridad</legend>
+            <div class="opciones">
+              <span>
+                <input type="radio" id="urgente" name="prioridad" value="urgente" required>
+                <label for="urgente">Urgente</label>
+              </span>
+              <span>
+                <input type="radio" id="normal" name="prioridad" value="normal">
+                <label for="normal">Normal</label>
+              </span>
+            </div>
+            <p>
+              <input type="checkbox" id="acepto" name="acepto" required>
+              <label for="acepto">Confirmo que los datos son verdaderos *</label>
+            </p>
+          </fieldset>
 
-      <p>
-        <button type="submit">Enviar reporte</button>
-        <button type="reset">Limpiar</button>
-      </p>
-    </form>
+          <div class="acciones">
+            <button type="submit" class="btn btn-primario">Enviar reporte</button>
+            <button type="reset" class="btn btn-secundario">Limpiar</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <aside class="tarjeta destacado">
+      <h2>Consejo</h2>
+      <p>Si el animal está herido, marque la prioridad como <span class="badge badge-alta">Urgente</span> y describa su estado con detalle.</p>
+    </aside>
   </main>
 
-  <footer>
-    <p>Universidad Técnica de Manabí - UTM Online. Desarrollo de Sistemas Informáticos. Actividad #3.</p>
+  <footer class="contenedor">
+    <p>Universidad Técnica de Manabí - UTM Online. Desarrollo de Sistemas Informáticos. Actividad #6.</p>
     <p><small>Autora: Nicolle Anahi Macay Zambrano</small></p>
   </footer>
 </body>

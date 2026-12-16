@@ -2,29 +2,57 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <!-- Obligatorio para el diseño adaptable -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sistema de Control de Rescate y Adopción Animal">
   <title>Inicio | Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="ui-kit/style.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
-  <header>
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <nav aria-label="Navegación principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="reportar.html">Reportar rescate</a></li>
-        <li><a href="rescates.html">Ver rescates</a></li>
-      </ul>
-    </nav>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="reportar.html">Reportar rescate</a></li>
+          <li><a href="rescates.html">Ver rescates</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section aria-labelledby="titulo-bienvenida">
+  <main class="contenedor">
+    <section class="seccion" aria-labelledby="titulo-bienvenida">
       <h2 id="titulo-bienvenida">Bienvenido</h2>
       <p>Este sistema permite reportar animales que necesitan ayuda, asignar voluntarios o veterinarios responsables y dar seguimiento al estado de cada caso hasta su adopción o liberación.</p>
+      <p><a class="btn btn-primario" href="reportar.html">Reportar un rescate</a></p>
     </section>
 
-    <section aria-labelledby="titulo-proceso">
+    <section class="seccion" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen">Resumen de casos</h2>
+      <div class="rejilla rejilla-resumen">
+        <div class="tarjeta resumen">
+          <p class="numero">4</p>
+          <p>Casos registrados</p>
+        </div>
+        <div class="tarjeta resumen">
+          <p class="numero">1</p>
+          <p><span class="badge badge-tratamiento">En Tratamiento</span></p>
+        </div>
+        <div class="tarjeta resumen">
+          <p class="numero">1</p>
+          <p><span class="badge badge-adopcion">En Adopción</span></p>
+        </div>
+        <div class="tarjeta resumen">
+          <p class="numero">1</p>
+          <p><span class="badge badge-cerrado">Liberado</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-proceso">
       <h2 id="titulo-proceso">¿Cómo funciona?</h2>
       <ol>
         <li>El ciudadano reporta el animal encontrado.</li>
@@ -34,30 +62,32 @@
       </ol>
     </section>
 
-    <section aria-labelledby="titulo-actores">
+    <section class="seccion" aria-labelledby="titulo-actores">
       <h2 id="titulo-actores">Quiénes participan</h2>
-      <article>
-        <h3>Ciudadano / Reportante</h3>
-        <p>Reporta el rescate y consulta el estado de su caso.</p>
-      </article>
-      <article>
-        <h3>Voluntario / Veterinario</h3>
-        <p>Atiende el caso, registra tratamientos y actualiza el estado.</p>
-      </article>
-      <article>
-        <h3>Administrador del Refugio</h3>
-        <p>Asigna responsables, formaliza adopciones y genera reportes.</p>
-      </article>
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3>Ciudadano / Reportante</h3>
+          <p>Reporta el rescate y consulta el estado de su caso.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Voluntario / Veterinario</h3>
+          <p>Atiende el caso, registra tratamientos y actualiza el estado.</p>
+        </article>
+        <article class="tarjeta">
+          <h3>Administrador del Refugio</h3>
+          <p>Asigna responsables, formaliza adopciones y genera reportes.</p>
+        </article>
+      </div>
     </section>
 
-    <aside>
+    <aside class="tarjeta destacado">
       <h2>¿Encontraste un animal en peligro?</h2>
       <p><a href="reportar.html">Reporta el rescate aquí</a>.</p>
     </aside>
   </main>
 
-  <footer>
-    <p>Universidad Técnica de Manabí - UTM Online. Desarrollo de Sistemas Informáticos. Actividad #3.</p>
+  <footer class="contenedor">
+    <p>Universidad Técnica de Manabí - UTM Online. Desarrollo de Sistemas Informáticos. Actividad #6.</p>
     <p><small>Autora: Nicolle Anahi Macay Zambrano</small></p>
   </footer>
 </body>
