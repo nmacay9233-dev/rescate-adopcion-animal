@@ -1,0 +1,91 @@
+/* =========================================================
+   Layout responsivo - Sistema de Rescate y Adopción Animal
+   Autora: Nicolle Anahi Macay Zambrano
+   Se usa junto con ui-kit/style.css (UI Kit de la Actividad 5)
+   ========================================================= */
+
+/* 1. Pie de página y estructura general */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main { flex: 1; }
+footer { text-align: center; color: var(--color-secundario); }
+
+/* 2. Barra de navegación con Flexbox */
+.cabecera .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-m);
+}
+.cabecera h1 { font-size: 1.4rem; }
+.menu { display: flex; flex-wrap: wrap; gap: var(--espacio-m); }
+.menu a { display: inline-block; padding: 0.4rem 0.2rem; }
+.menu a[aria-current="page"] { border-bottom: 3px solid #fff; }
+
+/* 3. Dashboard (index.html) */
+.resumen { text-align: center; }
+.resumen .numero {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-primario);
+}
+.rejilla-resumen { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.destacado { margin-top: var(--espacio-l); }
+dd { margin: 0.25rem 0 var(--espacio-m) 0; }
+
+/* 4. Formulario (reportar.html) */
+.formulario fieldset {
+  min-width: 0;
+  margin: 0 0 var(--espacio-m);
+  padding: var(--espacio-m);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+.formulario legend { padding: 0 var(--espacio-s); font-weight: 700; color: var(--color-primario); }
+.formulario textarea { resize: vertical; }
+.campo-completo { grid-column: 1 / -1; }
+.opciones { display: flex; flex-wrap: wrap; gap: var(--espacio-m); }
+.opciones label { margin-right: var(--espacio-m); }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--espacio-m); }
+
+/* 5. Tabla (rescates.html) */
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla caption { padding-bottom: var(--espacio-s); text-align: left; font-weight: 600; }
+.tabla th, .tabla td { padding: 0.6rem; text-align: left; border-bottom: 1px solid #d5dcd9; }
+.tabla thead th { color: #fff; background-color: var(--color-primario); }
+.tabla tbody tr:hover { background-color: #eef4f1; }
+
+/* 6. Tablets (768px a 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contenedor { width: 94%; }
+  .cabecera h1 { font-size: 1.25rem; }
+}
+
+/* 7. Móviles (menos de 768px) */
+@media (max-width: 767px) {
+  .cabecera .contenedor { flex-direction: column; align-items: stretch; }
+  .menu { flex-direction: column; gap: 0; }       /* menú vertical */
+  .menu a { display: block; padding: 0.75rem 0; border-top: 1px solid rgba(255, 255, 255, 0.35); }
+  .menu a[aria-current="page"] { border-bottom: 0; text-decoration: underline; }
+
+  .formulario .btn, .acciones { width: 100%; }
+  .acciones { flex-direction: column; }
+
+  /* La tabla se convierte en tarjetas: sin scroll horizontal */
+  .tabla, .tabla tbody, .tabla tr, .tabla th, .tabla td { display: block; width: 100%; }
+  .tabla caption { display: block; }
+  .tabla thead { position: absolute; left: -9999px; }
+  .tabla tr { margin-bottom: var(--espacio-m); padding: var(--espacio-s); border: 1px solid #d5dcd9; border-radius: var(--radio); }
+  .tabla th, .tabla td { border-bottom: 0; padding: 0.3rem 0.4rem; }
+  .tabla td::before, .tabla tbody th::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--color-primario);
+  }
+}
