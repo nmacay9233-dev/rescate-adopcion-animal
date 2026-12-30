@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Rescate API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "id",
+      "value": "PEGAR_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 POST crear",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/rescates",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Perro herido\",\n  \"descripcion\": \"Pata lastimada\",\n  \"categoria\": \"Perro\",\n  \"urgencia\": \"Alta\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2 GET listar",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/rescates",
+        "header": []
+      }
+    },
+    {
+      "name": "3 GET por id",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/rescates/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "4 PUT actualizar",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/rescates/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"En Tratamiento\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5 DELETE eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/rescates/{{id}}",
+        "header": []
+      }
+    }
+  ]
+}
